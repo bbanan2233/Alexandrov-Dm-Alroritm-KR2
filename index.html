@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный магазин комплектующих SHIFT PC. Выбор моделей для сборки ПК.">
+  <title>Главная · SHIFT PC</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable p-2" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Основная навигация">
+      <div class="container site-container">
+        <a class="navbar-brand brand" href="index.html" aria-label="SHIFT PC — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SHIFT PC</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="main-menu">
+          <ul class="navbar-nav mx-md-auto gap-md-1">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#delivery">Доставка</a></li>
+          </ul>
+          <a class="btn btn-dark btn-sm" href="order.html">Оформить заявку</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container site-container" id="main">
+    <noscript><p class="alert alert-warning mt-3">Включи JavaScript для просмотра товаров и оформления учебной заявки.</p></noscript>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Комплектующие<br>для твоей сборки</h1>
+        <p>Подбери детали для ПК по характеристикам и бюджету. От процессора до охлаждения — в одном каталоге.</p>
+        <a class="btn btn-dark" href="catalog.html">Открыть каталог</a>
+      </div>
+      <div class="hero-art">
+        <img src="images/vector-studio.webp" alt="Видеокарта с трёхвентиляторным охлаждением" width="1200" height="800" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="popular-title">
+      <div class="section-head">
+        <h2 id="popular-title">Популярные модели</h2>
+        <a class="section-link" href="catalog.html">Весь каталог</a>
+      </div>
+      <div class="row g-3 g-lg-4" id="popular-products"></div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <h2 class="visually-hidden" id="benefits-title">Преимущества каталога</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-4"><h3>Подбор по бюджету</h3><p>Задай предел цены и посмотри, какие детали подходят.</p></div>
+        <div class="col-12 col-md-4"><h3>Параметры каждой модели</h3><p>Проверь сокет, тип памяти и другие характеристики перед выбором.</p></div>
+        <div class="col-12 col-md-4"><h3>Заявка на выбранный товар</h3><p>Перейди к заказу со страницы модели — товар уже будет в форме.</p></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="delivery" aria-labelledby="delivery-title">
+      <div class="row g-4">
+        <div class="col-12 col-lg-5"><h2 class="h2" id="delivery-title">Доставка и оплата</h2></div>
+        <div class="col-12 col-lg-7">
+          <div class="accordion" id="faq">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-delivery" aria-expanded="true" aria-controls="faq-delivery">Как получить товар?</button></h3>
+              <div id="faq-delivery" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                <div class="accordion-body">В примере доступны курьерская доставка и самовывоз. Предпочтительный способ можно указать в комментарии к заявке. Все товары и условия учебные.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-payment" aria-expanded="false" aria-controls="faq-payment">Нужно ли оплачивать заявку?</button></h3>
+              <div id="faq-payment" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">Учебная заявка бесплатна. После проверки полей браузер покажет выбранную модель и её цену. Вводить банковскую карту не требуется.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-change" aria-expanded="false" aria-controls="faq-change">Можно ли поменять модель?</button></h3>
+              <div id="faq-change" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">Да. Открой список товаров в форме и выбери другую модель. Блок «Твой выбор» сразу покажет её цену.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <a class="brand" href="index.html">SHIFT PC</a>
+      <p>Учебный каталог компьютерных комплектующих</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
