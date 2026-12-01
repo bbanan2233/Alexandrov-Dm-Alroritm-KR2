@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебная заявка на выбранную модель комплектующих SHIFT PC.">
+  <title>Заявка · SHIFT PC</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable p-2" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Основная навигация">
+      <div class="container site-container">
+        <a class="navbar-brand brand" href="index.html" aria-label="SHIFT PC — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SHIFT PC</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="main-menu">
+          <ul class="navbar-nav mx-md-auto gap-md-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#delivery">Доставка</a></li>
+          </ul>
+          <a class="btn btn-dark btn-sm" href="order.html" aria-current="page">Оформить заявку</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container site-container site-main" id="main">
+    <noscript><p class="alert alert-warning mt-3">Включи JavaScript для просмотра товаров и оформления учебной заявки.</p></noscript>
+    <nav class="crumb" aria-label="Хлебные крошки"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Главная</a></li><li class="breadcrumb-item"><a href="catalog.html">Каталог</a></li><li class="breadcrumb-item active" aria-current="page">Заявка</li></ol></nav>
+    <h1 class="page-title">Оформление заявки</h1>
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-8">
+        <form class="panel" id="order-form" method="post">
+          <p class="text-secondary mb-4">Используй вымышленные контакты. Заявка проверяется в браузере. Комментарий можно пропустить.</p>
+          <fieldset id="order-fields" disabled>
+            <legend class="visually-hidden">Данные учебной заявки</legend>
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><label class="form-label" for="customer-name">Имя</label><input class="form-control" id="customer-name" name="customerName" type="text" autocomplete="off" maxlength="80" pattern=".*\S.*" title="Введи имя" required></div>
+              <div class="col-12 col-md-6"><label class="form-label" for="email">Электронная почта</label><input class="form-control" type="email" id="email" name="email" autocomplete="off" placeholder="name@example.com" required></div>
+              <div class="col-12 col-md-6"><label class="form-label" for="phone">Телефон</label><div class="input-group"><span class="input-group-text" id="country-code">+7</span><input class="form-control" type="tel" inputmode="numeric" id="phone" name="phone" autocomplete="off" placeholder="9991234567" pattern="[0-9]{10}" maxlength="10" aria-describedby="country-code phone-hint" required></div><div class="form-text" id="phone-hint">10 цифр после +7, без пробелов.</div></div>
+              <div class="col-12 col-md-6"><label class="form-label" for="order-product">Товар</label><select class="form-select" id="order-product" name="product" required><option value="">Выбери модель</option></select></div>
+              <div class="col-12"><label class="form-label" for="comment">Комментарий</label><textarea class="form-control" id="comment" name="comment" rows="3" maxlength="600" placeholder="Например, удобен самовывоз"></textarea></div>
+              <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="consent" name="consent" required><label class="form-check-label" for="consent">Согласен на обработку данных в рамках учебной заявки</label></div></div>
+              <div class="col-12"><button class="btn btn-dark" type="submit">Подтвердить заявку</button></div>
+            </div>
+          </fieldset>
+        </form>
+        <div class="alert alert-success p-4" id="receipt" role="status" tabindex="-1" hidden>
+          <h2 class="h4">Учебная заявка оформлена</h2><p id="receipt-message"></p>
+          <button class="btn btn-outline-dark" type="button" id="new-order">Оформить ещё одну</button>
+        </div>
+      </div>
+      <aside class="col-12 col-lg-4" aria-labelledby="summary-title"><div class="panel">
+        <h2 class="h4 mb-3" id="summary-title">Твой выбор</h2>
+        <p class="text-secondary mb-0" id="summary-empty">Выбери товар в форме, чтобы увидеть его цену.</p>
+        <div id="summary-details" aria-live="polite" hidden>
+          <img class="summary-photo mb-3" id="summary-image" alt="" width="512" height="512">
+          <p class="product-category" id="summary-category"></p><h3 class="h4" id="summary-name"></h3>
+          <div class="border-top mt-3 pt-3 d-flex align-items-center justify-content-between gap-2"><span>Стоимость</span><strong class="price" id="summary-price"></strong></div>
+        </div>
+      </div></aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <a class="brand" href="index.html">SHIFT PC</a>
+      <p>Учебный каталог компьютерных комплектующих</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
