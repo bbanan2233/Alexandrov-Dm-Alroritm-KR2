@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Характеристики, цена и заявка на комплектующие SHIFT PC.">
+  <title>Товар · SHIFT PC</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable p-2" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Основная навигация">
+      <div class="container site-container">
+        <a class="navbar-brand brand" href="index.html" aria-label="SHIFT PC — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SHIFT PC</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="main-menu">
+          <ul class="navbar-nav mx-md-auto gap-md-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#delivery">Доставка</a></li>
+          </ul>
+          <a class="btn btn-dark btn-sm" href="order.html">Оформить заявку</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container site-container site-main" id="main">
+    <noscript><p class="alert alert-warning mt-3">Включи JavaScript для просмотра товаров и оформления учебной заявки.</p></noscript>
+    <nav class="crumb" aria-label="Хлебные крошки"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Главная</a></li><li class="breadcrumb-item"><a href="catalog.html">Каталог</a></li><li class="breadcrumb-item active" aria-current="page" id="crumb-name">Товар</li></ol></nav>
+    <div class="alert alert-warning" id="missing-product" hidden><h1 class="h3">Модель не найдена</h1><a href="catalog.html" class="alert-link">Вернуться в каталог</a></div>
+    <div id="product-detail" hidden>
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-md-6"><div class="detail-photo"><img id="product-image" alt="" width="512" height="512"></div></div>
+        <div class="col-12 col-md-6 detail-copy">
+          <p class="product-category" id="product-category"></p>
+          <h1 class="page-title" id="product-name"></h1>
+          <span class="badge product-badge" id="product-badge"></span>
+          <p class="lead mt-3 mb-2" id="product-summary"></p>
+          <p class="price mb-4"><strong id="product-price"></strong></p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-dark" id="order-link" href="order.html">Оформить заявку</a>
+            <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#delivery-modal">Условия получения</button>
+          </div>
+        </div>
+      </div>
+      <section class="section-block mb-0" aria-label="Подробности о товаре">
+        <div class="nav nav-tabs" id="product-tabs" role="tablist" aria-label="Информация о модели">
+          <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description-panel" type="button" role="tab" aria-controls="description-panel" aria-selected="true">Описание</button>
+          <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs-panel" type="button" role="tab" aria-controls="specs-panel" aria-selected="false">Характеристики</button>
+        </div>
+        <div class="tab-content pt-4">
+          <div class="tab-pane active show" id="description-panel" role="tabpanel" aria-labelledby="description-tab" tabindex="0"><p class="mb-1" id="product-description"></p></div>
+          <div class="tab-pane" id="specs-panel" role="tabpanel" aria-labelledby="specs-tab" tabindex="0">
+            <div class="table-responsive"><table class="table table-striped mb-0"><caption class="visually-hidden">Характеристики выбранной модели</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead><tbody id="specs-list"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="modal fade" id="delivery-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5" id="modal-title">Условия получения</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Закрыть"></button></div>
+        <div class="modal-body"><p>Для учебного заказа можно выбрать доставку курьером или самовывоз. Укажи пожелание в комментарии к заявке.</p><p class="mb-0">Оплата и доставка реальных товаров не выполняются.</p></div>
+        <div class="modal-footer"><button type="button" class="btn btn-dark" data-bs-dismiss="modal">Понятно</button></div>
+      </div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <a class="brand" href="index.html">SHIFT PC</a>
+      <p>Учебный каталог компьютерных комплектующих</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
